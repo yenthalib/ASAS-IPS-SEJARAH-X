@@ -1,0 +1,1247 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CBT ASAS Ganjil 2026/2027 - MAN 1 Kabupaten Gorontalo</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    },
+                    colors: {
+                        madrasah: {
+                            50: '#ecfdf5',
+                            100: '#d1fae5',
+                            200: '#a7f3d0',
+                            500: '#10b981',
+                            600: '#059669',
+                            700: '#047857',
+                            800: '#065f46',
+                            900: '#064e3b',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom Scrollbar & Smooth Transitions */
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: #f1f5f9; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+        .no-select {
+            user-select: none;
+            -webkit-user-select: none;
+        }
+        @keyframes pulse-border {
+            0%, 100% { border-color: rgba(239, 68, 68, 0.5); }
+            50% { border-color: rgba(239, 68, 68, 1); }
+        }
+        .timer-warning {
+            animation: pulse-border 1.5s infinite;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased min-h-screen flex flex-col">
+
+    <!-- ==================== OVERLAY LOADING ==================== -->
+    <div id="loadingOverlay" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden flex-col items-center justify-center p-4">
+        <div class="bg-white rounded-2xl p-8 max-w-sm w-full shadow-2xl flex flex-col items-center text-center">
+            <div class="w-12 h-12 border-4 border-madrasah-200 border-t-madrasah-600 rounded-full animate-spin mb-4"></div>
+            <h3 id="loadingTitle" class="text-lg font-bold text-slate-900">Memuat Data...</h3>
+            <p id="loadingDesc" class="text-sm text-slate-500 mt-1">Menghubungkan ke server MAN 1 Kabupaten Gorontalo</p>
+        </div>
+    </div>
+
+    <!-- ==================== CUSTOM MODAL KONFIRMASI / PERINGATAN ==================== -->
+    <div id="customModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full shadow-2xl overflow-hidden transform transition-all">
+            <div id="modalHeader" class="p-6 pb-0 flex items-start gap-4">
+                <div id="modalIconBox" class="w-12 h-12 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center shrink-0">
+                    <i id="modalIcon" data-lucide="alert-triangle" class="w-6 h-6"></i>
+                </div>
+                <div>
+                    <h3 id="modalTitle" class="text-lg font-bold text-slate-900">Konfirmasi</h3>
+                    <p id="modalMessage" class="text-sm text-slate-600 mt-1 leading-relaxed">Pesan modal.</p>
+                </div>
+            </div>
+            <div id="modalExtraInfo" class="px-6 mt-4 hidden"></div>
+            <div id="modalFooter" class="p-6 flex items-center justify-end gap-3">
+                <button id="modalCancelBtn" type="button" class="px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-100 transition">
+                    Batal
+                </button>
+                <button id="modalConfirmBtn" type="button" class="px-5 py-2.5 rounded-xl text-sm font-semibold text-white bg-madrasah-600 hover:bg-madrasah-700 shadow-sm transition">
+                    Ya, Lanjutkan
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== HALAMAN 1: LOGIN PESERTA ==================== -->
+    <div id="loginView" class="flex-1 flex items-center justify-center p-4 sm:p-6">
+        <div class="w-full max-w-xl bg-white rounded-3xl shadow-xl border border-slate-100 overflow-hidden">
+            <!-- Header Madrasah -->
+            <div class="bg-gradient-to-br from-madrasah-800 via-madrasah-700 to-emerald-600 p-6 sm:p-8 text-white relative overflow-hidden">
+                <div class="absolute -right-8 -top-8 w-40 h-40 bg-white/10 rounded-full blur-2xl"></div>
+                <div class="relative z-10 flex flex-col sm:flex-row items-center gap-4 text-center sm:text-left">
+                    <div class="w-16 h-16 sm:w-20 sm:h-20 bg-white rounded-2xl p-2 shadow-lg flex items-center justify-center shrink-0">
+                        <img src="https://iili.io/oqjigje.png" 
+                             onerror="this.onerror=null; this.src='https://freeimage.host/i/oqjigje';" 
+                             alt="Logo MAN 1 Kabupaten Gorontalo" 
+                             class="w-full h-full object-contain">
+                    </div>
+                    <div>
+                        <span class="inline-block px-3 py-1 bg-white/15 backdrop-blur-md rounded-full text-xs font-semibold tracking-wider uppercase mb-1.5">
+                            ASAS Ganjil 2026/2027
+                        </span>
+                        <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight">MAN 1 Kabupaten Gorontalo</h1>
+                        <p class="text-emerald-100 text-sm mt-0.5">Computer-Based Test (CBT) • Kurikulum Merdeka</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Form Login -->
+            <div class="p-6 sm:p-8 space-y-5">
+                <!-- Info Ujian -->
+                <div class="grid grid-cols-3 gap-2.5 bg-slate-50 p-3.5 rounded-2xl border border-slate-200/70 text-center">
+                    <div>
+                        <p class="text-[11px] uppercase font-semibold text-slate-400">Kelas / Fase</p>
+                        <p class="text-sm font-bold text-slate-800 mt-0.5">X / E</p>
+                    </div>
+                    <div class="border-x border-slate-200">
+                        <p class="text-[11px] uppercase font-semibold text-slate-400">Jumlah Soal</p>
+                        <p class="text-sm font-bold text-slate-800 mt-0.5">25 Butir</p>
+                    </div>
+                    <div>
+                        <p class="text-[11px] uppercase font-semibold text-slate-400">Alokasi Waktu</p>
+                        <p class="text-sm font-bold text-madrasah-700 mt-0.5">90 Menit</p>
+                    </div>
+                </div>
+
+                <!-- Status Koneksi GAS -->
+                <div id="connectionStatus" class="flex items-center justify-between text-xs px-3.5 py-2.5 rounded-xl bg-emerald-50 text-emerald-800 border border-emerald-200">
+                    <span class="flex items-center gap-2 font-medium">
+                        <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                        <span id="connectionStatusText">Daftar peserta siap digunakan</span>
+                    </span>
+                    <button type="button" onclick="fetchInitialData()" class="underline font-semibold hover:text-emerald-950">Muat Ulang</button>
+                </div>
+
+                <!-- Pencarian & Pilih Nama Siswa -->
+                <div class="space-y-2">
+                    <label class="block text-sm font-bold text-slate-700">1. Cari & Pilih Nama Peserta Ujian</label>
+                    <div class="relative">
+                        <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-3.5"></i>
+                        <input type="text" id="studentSearchInput" placeholder="Ketik nama lengkap atau kelas (misal: XA, XB)..."
+                               class="w-full pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:bg-white focus:ring-2 focus:ring-madrasah-500 focus:border-madrasah-500 outline-none transition">
+                    </div>
+                    <select id="studentSelect" size="5"
+                            class="w-full p-2 bg-white border border-slate-200 rounded-xl text-sm focus:ring-2 focus:ring-madrasah-500 focus:border-madrasah-500 outline-none transition">
+                        <!-- Diisi otomatis oleh JS -->
+                    </select>
+                    <p id="selectedStudentBadge" class="text-xs text-slate-500 flex items-center justify-between">
+                        <span>Menampilkan <strong id="studentCountDisplay">0</strong> peserta</span>
+                        <span id="chosenStudentText" class="font-semibold text-madrasah-700"></span>
+                    </p>
+                </div>
+
+                <!-- Pilih Mata Pelajaran -->
+                <div class="space-y-2">
+                    <label for="subjectSelect" class="block text-sm font-bold text-slate-700">2. Pilih Mata Pelajaran</label>
+                    <div class="relative">
+                        <select id="subjectSelect"
+                                class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm font-semibold text-slate-800 focus:bg-white focus:ring-2 focus:ring-madrasah-500 focus:border-madrasah-500 outline-none transition appearance-none">
+                            <option value="IPS Sejarah">IPS Sejarah (Kelas X / Fase E)</option>
+                        </select>
+                        <i data-lucide="chevron-down" class="w-4 h-4 text-slate-500 absolute right-3.5 top-3.5 pointer-events-none"></i>
+                    </div>
+                </div>
+
+                <!-- Peringatan Tata Tertib Singkat -->
+                <div class="bg-amber-50/80 border border-amber-200/80 rounded-xl p-3.5 text-xs text-amber-900 space-y-1">
+                    <p class="font-bold flex items-center gap-1.5">
+                        <i data-lucide="shield-alert" class="w-4 h-4 text-amber-600 shrink-0"></i>
+                        Perhatian Sebelum Memulai:
+                    </p>
+                    <ul class="list-disc list-inside text-amber-800 space-y-0.5 pl-1">
+                        <li>Dilarang berpindah tab, membuka aplikasi lain, atau keluar dari layar ujian.</li>
+                        <li>Setiap perpindahan tab tercatat otomatis dan dilaporkan ke pengawas/guru.</li>
+                        <li>Setiap peserta hanya dapat mengerjakan <strong>1 (satu) kali</strong> untuk mata pelajaran ini.</li>
+                    </ul>
+                </div>
+
+                <!-- Tombol Mulai -->
+                <button id="startExamBtn" type="button" onclick="handleStartExam()"
+                        class="w-full py-3.5 px-6 bg-madrasah-600 hover:bg-madrasah-700 active:scale-[0.99] text-white font-bold rounded-xl shadow-lg shadow-madrasah-600/25 transition flex items-center justify-center gap-2 text-base">
+                    <span>Mulai Ujian Sekarang</span>
+                    <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== HALAMAN 2: RUANG UJIAN CBT ==================== -->
+    <div id="examView" class="hidden flex-1 flex-col min-h-screen no-select">
+        <!-- Top Sticky Navbar -->
+        <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 sm:h-20 flex items-center justify-between gap-3">
+                <!-- Identitas Sekolah & Mapel -->
+                <div class="flex items-center gap-3 min-w-0">
+                    <img src="https://iili.io/oqjigje.png" 
+                         onerror="this.onerror=null; this.src='https://freeimage.host/i/oqjigje';" 
+                         alt="Logo" class="w-9 h-9 sm:w-11 sm:h-11 object-contain shrink-0">
+                    <div class="min-w-0">
+                        <div class="flex items-center gap-2">
+                            <span class="text-xs font-bold px-2 py-0.5 rounded bg-madrasah-100 text-madrasah-800 hidden sm:inline-block">ASAS GANJIL</span>
+                            <h1 class="text-sm sm:text-base font-extrabold text-slate-900 truncate" id="headerSubjectTitle">IPS Sejarah</h1>
+                        </div>
+                        <p class="text-xs text-slate-500 truncate" id="headerStudentInfo">Nama Siswa • Kelas X</p>
+                    </div>
+                </div>
+
+                <!-- Timer & Info Pelanggaran -->
+                <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+                    <div id="violationBadge" class="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-100 text-slate-600 text-xs font-semibold" title="Jumlah Pindah Tab">
+                        <i data-lucide="eye" class="w-3.5 h-3.5"></i>
+                        <span>Pindah Tab: <strong id="violationCountHeader">0</strong></span>
+                    </div>
+
+                    <div id="timerBox" class="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-madrasah-50 border border-madrasah-200 text-madrasah-800">
+                        <i data-lucide="clock" class="w-4 h-4 text-madrasah-600 shrink-0"></i>
+                        <div class="text-right">
+                            <span class="block text-[10px] uppercase font-bold tracking-wider opacity-75 leading-none">Sisa Waktu</span>
+                            <span id="timerDisplay" class="font-mono text-sm sm:text-base font-extrabold leading-tight">90:00</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Workspace -->
+        <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+            
+            <!-- Kolom Kiri: Area Soal (8 Kolom di Desktop) -->
+            <div class="lg:col-span-8 space-y-5">
+                <!-- Kartu Soal -->
+                <div class="bg-white rounded-3xl shadow-sm border border-slate-200/80 overflow-hidden">
+                    <!-- Header Kartu Soal -->
+                    <div class="px-5 sm:px-7 py-4 bg-slate-50/80 border-b border-slate-100 flex flex-wrap items-center justify-between gap-2">
+                        <div class="flex items-center gap-2.5">
+                            <span class="w-9 h-9 rounded-xl bg-madrasah-600 text-white font-extrabold flex items-center justify-center text-sm shadow-sm" id="qNumberBadge">
+                                1
+                            </span>
+                            <div>
+                                <span id="qTypeBadge" class="inline-block text-xs font-bold px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-800">
+                                    Pilihan Ganda
+                                </span>
+                            </div>
+                        </div>
+                        <span id="qTopicText" class="text-xs font-medium text-slate-500">
+                            Pengantar Ilmu Sejarah
+                        </span>
+                    </div>
+
+                    <!-- Isi Stimulus & Pertanyaan -->
+                    <div class="p-5 sm:p-7 space-y-6">
+                        <!-- Stimulus Teks / Kasus -->
+                        <div id="qStimulusBox" class="bg-slate-50 border-l-4 border-madrasah-600 rounded-r-2xl p-4 sm:p-5 text-slate-700 text-sm sm:text-[15px] leading-relaxed">
+                            <!-- Diisi via JS -->
+                        </div>
+
+                        <!-- Pertanyaan Utama -->
+                        <div>
+                            <p id="qInstructionText" class="text-xs font-bold uppercase tracking-wider text-madrasah-700 mb-1.5"></p>
+                            <h2 id="qQuestionText" class="text-base sm:text-lg font-bold text-slate-900 leading-snug">
+                                <!-- Diisi via JS -->
+                            </h2>
+                        </div>
+
+                        <!-- Area Input Jawaban Dinamis (PG, PGK, Benar/Salah, Menjodohkan, Isian Singkat) -->
+                        <div id="qAnswerArea" class="space-y-3 pt-1">
+                            <!-- Diisi via JS sesuai tipe soal -->
+                        </div>
+                    </div>
+
+                    <!-- Footer Navigasi Soal -->
+                    <div class="px-5 sm:px-7 py-4 bg-slate-50 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
+                        <button id="prevBtn" type="button" onclick="navigateQuestion(-1)"
+                                class="px-4 py-2.5 rounded-xl bg-white border border-slate-200 hover:bg-slate-100 disabled:opacity-40 disabled:pointer-events-none text-slate-700 font-semibold text-sm flex items-center gap-2 transition">
+                            <i data-lucide="chevron-left" class="w-4 h-4"></i>
+                            <span>Sebelumnya</span>
+                        </button>
+
+                        <button id="doubtBtn" type="button" onclick="toggleDoubt()"
+                                class="px-4 py-2.5 rounded-xl border font-semibold text-sm flex items-center gap-2 transition bg-amber-50 border-amber-300 text-amber-800 hover:bg-amber-100">
+                            <i data-lucide="flag" class="w-4 h-4"></i>
+                            <span id="doubtBtnText">Ragu-ragu</span>
+                        </button>
+
+                        <button id="nextBtn" type="button" onclick="navigateQuestion(1)"
+                                class="px-5 py-2.5 rounded-xl bg-madrasah-600 hover:bg-madrasah-700 text-white font-semibold text-sm flex items-center gap-2 shadow-sm transition">
+                            <span>Selanjutnya</span>
+                            <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Kolom Kanan: Panel Navigasi Nomor Soal (4 Kolom di Desktop) -->
+            <aside class="lg:col-span-4 space-y-4 lg:sticky lg:top-24">
+                <div class="bg-white rounded-3xl shadow-sm border border-slate-200/80 p-5 sm:p-6">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="font-bold text-slate-900 text-base flex items-center gap-2">
+                            <i data-lucide="layout-grid" class="w-4 h-4 text-madrasah-600"></i>
+                            Navigasi Soal
+                        </h3>
+                        <span id="answeredCounterText" class="text-xs font-bold px-2.5 py-1 rounded-full bg-slate-100 text-slate-700">
+                            0 / 25 Terjawab
+                        </span>
+                    </div>
+
+                    <!-- Grid Nomor Soal -->
+                    <div id="questionNavGrid" class="grid grid-cols-5 gap-2.5">
+                        <!-- Tombol 1-25 diisi via JS -->
+                    </div>
+
+                    <!-- Legenda Warna -->
+                    <div class="mt-5 pt-4 border-t border-slate-100 grid grid-cols-3 gap-2 text-xs text-slate-600">
+                        <div class="flex items-center gap-1.5">
+                            <span class="w-3.5 h-3.5 rounded bg-emerald-500 inline-block shrink-0"></span>
+                            <span>Terjawab</span>
+                        </div>
+                        <div class="flex items-center gap-1.5">
+                            <span class="w-3.5 h-3.5 rounded bg-amber-400 inline-block shrink-0"></span>
+                            <span>Ragu-ragu</span>
+                        </div>
+                        <div class="flex items-center gap-1.5">
+                            <span class="w-3.5 h-3.5 rounded bg-slate-200 inline-block shrink-0"></span>
+                            <span>Kosong</span>
+                        </div>
+                    </div>
+
+                    <!-- Tombol Kumpulkan Ujian -->
+                    <button type="button" onclick="confirmSubmitExam()"
+                            class="mt-6 w-full py-3.5 px-4 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm shadow-md transition flex items-center justify-center gap-2">
+                        <i data-lucide="send" class="w-4 h-4"></i>
+                        <span>Kumpulkan Ujian</span>
+                    </button>
+                </div>
+            </aside>
+        </main>
+    </div>
+
+    <!-- ==================== HALAMAN 3: BUKTI PENGUMPULAN UJIAN ==================== -->
+    <div id="finishView" class="hidden flex-1 items-center justify-center p-4 sm:p-6">
+        <div class="w-full max-w-lg bg-white rounded-3xl shadow-xl border border-slate-100 overflow-hidden text-center p-6 sm:p-10">
+            <div class="w-20 h-20 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto mb-5 shadow-inner">
+                <i data-lucide="check-circle-2" class="w-11 h-11"></i>
+            </div>
+            
+            <span class="inline-block px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs font-bold uppercase tracking-wider mb-2">
+                Terkirim ke Server Sekolah
+            </span>
+            <h2 class="text-2xl font-extrabold text-slate-900">Ujian Berhasil Dikumpulkan!</h2>
+            <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+                Terima kasih telah mengikuti Asesmen Sumatif Akhir Semester (ASAS) Ganjil 2026/2027 dengan jujur dan tertib. Jawaban Anda telah tersimpan aman di sistem <strong>MAN 1 Kabupaten Gorontalo</strong>.
+            </p>
+
+            <!-- Bukti Tanda Terima -->
+            <div class="mt-6 bg-slate-50 rounded-2xl border border-slate-200/80 p-5 text-left space-y-3 text-sm">
+                <div class="flex justify-between border-b border-slate-200/70 pb-2">
+                    <span class="text-slate-500">Nama Peserta</span>
+                    <span id="receiptName" class="font-bold text-slate-900 text-right">-</span>
+                </div>
+                <div class="flex justify-between border-b border-slate-200/70 pb-2">
+                    <span class="text-slate-500">Kelas</span>
+                    <span id="receiptClass" class="font-bold text-slate-900">-</span>
+                </div>
+                <div class="flex justify-between border-b border-slate-200/70 pb-2">
+                    <span class="text-slate-500">Mata Pelajaran</span>
+                    <span id="receiptSubject" class="font-bold text-slate-900">-</span>
+                </div>
+                <div class="flex justify-between border-b border-slate-200/70 pb-2">
+                    <span class="text-slate-500">Waktu Pengumpulan</span>
+                    <span id="receiptTimestamp" class="font-semibold text-slate-800">-</span>
+                </div>
+                <div class="flex justify-between border-b border-slate-200/70 pb-2">
+                    <span class="text-slate-500">Durasi Pengerjaan</span>
+                    <span id="receiptDuration" class="font-semibold text-slate-800">-</span>
+                </div>
+                <div class="flex justify-between">
+                    <span class="text-slate-500">Kode Bukti</span>
+                    <span id="receiptCode" class="font-mono font-bold text-madrasah-700">-</span>
+                </div>
+            </div>
+
+            <p class="text-xs text-slate-400 mt-6">
+                Silakan tutup halaman ini atau lapor kepada pengawas ruang ujian.
+            </p>
+        </div>
+    </div>
+
+    <!-- ==================== SCRIPT APLIKASI CBT ==================== -->
+    <script>
+        /**
+         * =========================================================================
+         * KONFIGURASI BACKEND GOOGLE APPS SCRIPT (GAS)
+         * =========================================================================
+         */
+        const GAS_URL = "https://script.google.com/macros/s/AKfycbzUJfEg0NJUKIXgGCYJ6piH131aaBWTEEmz3_wWjjsQ7W1LkJcnUdyA8v6rj4IvbmAz/exec";
+
+        // Pengaturan Ujian
+        const EXAM_CONFIG = {
+            schoolName: "MAN 1 Kabupaten Gorontalo",
+            examName: "ASAS Ganjil 2026/2027",
+            gradePhase: "X / E",
+            defaultSubject: "IPS Sejarah",
+            durationMinutes: 90,
+            storagePrefix: "MAN1GTG_CBT_ASAS26_"
+        };
+
+        /**
+         * =========================================================================
+         * DATA CADANGAN SISWA (FALLBACK DARI FILE DAFTAR PESERTA MAN 1 KAB. GORONTALO)
+         * Digunakan otomatis jika GAS_URL belum diisi atau jaringan sedang offline,
+         * dan akan digantikan otomatis oleh data Spreadsheet saat GAS_URL aktif.
+         * =========================================================================
+         */
+        const FALLBACK_STUDENTS = [
+            // Kelas XA
+            { name: "ABDUL MUHLIS A. DJAFAR", kelas: "XA" },
+            { name: "ADZRA AZKAYRA MUSYRIFAH TUTUPO", kelas: "XA" },
+            { name: "AFIFAH ADDAWIAH DJAFAR", kelas: "XA" },
+            { name: "ANDI SALSABILA MARZA", kelas: "XA" },
+            { name: "ANNISA SAFARINI TANGKUDUNG", kelas: "XA" },
+            { name: "ANISAFITRI DEHI", kelas: "XA" },
+            { name: "DWI FELYSHA QUMAYRAH PONTOH", kelas: "XA" },
+            { name: "FAJAR AHMADINEJAD PAGOCA", kelas: "XA" },
+            { name: "HAFISHA ZAHRATUL ADAM", kelas: "XA" },
+            { name: "HANIFAH ALKHUMAIROH DURAND", kelas: "XA" },
+            { name: "HANIFAH AMALIYA", kelas: "XA" },
+            { name: "INDAH ZAHRATUNNIZMA", kelas: "XA" },
+            { name: "MOH. DEWA RAMDAN NUSSA", kelas: "XA" },
+            { name: "MUTIA TULLUTFIH", kelas: "XA" },
+            { name: "NAURA ZIVANNA ABDULLAH", kelas: "XA" },
+            { name: "NUR FADHILAH MUNAWWARAH", kelas: "XA" },
+            { name: "NUR FADILLAH KADIR", kelas: "XA" },
+            { name: "NURFITRIAH MANTAU", kelas: "XA" },
+            { name: "PUTRI FAUZZIYAH KAU", kelas: "XA" },
+            { name: "RIFDAH IBTISAM EL GHIFARY IR. HULA", kelas: "XA" },
+            { name: "SAFA NAAZIRA BAHKRI", kelas: "XA" },
+            { name: "SITI CHIRANIAH AZZAHRA MUSA", kelas: "XA" },
+            { name: "SITI MUTIYA NUNE", kelas: "XA" },
+            { name: "SITI QOMARIYAH", kelas: "XA" },
+            // Kelas XB
+            { name: "AGNI ARIFA PUTRI PARMAN", kelas: "XB" },
+            { name: "ALMIRAH AZZAHRA DJABI", kelas: "XB" },
+            { name: "ANISA RAHMATIYA BAKARI", kelas: "XB" },
+            { name: "AWALIA ARFA BIIYA", kelas: "XB" },
+            { name: "BAIQ NURUL AULIA PUTRI", kelas: "XB" },
+            { name: "FARA PUSPITA KUKE", kelas: "XB" },
+            { name: "ISNA ISMAIL", kelas: "XB" },
+            { name: "ISRA ADELIA RAHMAN", kelas: "XB" },
+            { name: "KEISYA PUTRI HALUTI", kelas: "XB" },
+            { name: "MOHAMAD ZULFAHMI I TOBUHU. JR", kelas: "XB" },
+            { name: "MUHAMAD SAPUTRA ADAM", kelas: "XB" },
+            { name: "NAILAH KHAIRUNNISA", kelas: "XB" },
+            { name: "NAZMA NURHIDAYAH TANIU", kelas: "XB" },
+            { name: "NAZWA AYUNINGSI TANUS", kelas: "XB" },
+            { name: "NAZWA MAHARANI PUTRI D", kelas: "XB" },
+            { name: "RAHAYU GALUH LARASATI SALOLA", kelas: "XB" },
+            { name: "SALSABILA HAMID", kelas: "XB" },
+            { name: "SITI KHUMAIRAH ABAS", kelas: "XB" },
+            { name: "SRI RAHMAWATI HANAPI", kelas: "XB" },
+            { name: "SYAWALINA PUTRI PRATAMI BAKARI", kelas: "XB" },
+            { name: "SYIFA KHAIRUNNISA YUNUS", kelas: "XB" },
+            { name: "SHIFA HAFIDZAH", kelas: "XB" },
+            { name: "SRI NOVITA HIBALU", kelas: "XB" },
+            { name: "TITINDAH AZ-ZAHRA V. GOBEL", kelas: "XB" },
+            // Kelas XC
+            { name: "ABDUL RAJAK HANAPI", kelas: "XC" },
+            { name: "ACHA NUR HIDAYANTI", kelas: "XC" },
+            { name: "AINUN USMAN", kelas: "XC" },
+            { name: "AVRIL LIA PUTRI MASI", kelas: "XC" },
+            { name: "AMELIA KUM", kelas: "XC" },
+            { name: "FATMA IGIRISA", kelas: "XC" },
+            { name: "GENDIS GALA TALIPI", kelas: "XC" },
+            { name: "HANA SEPTIA IZA NAHDIAH", kelas: "XC" },
+            { name: "ISTIQOMA LABUNA", kelas: "XC" },
+            { name: "KOMAIRA BALISE", kelas: "XC" },
+            { name: "MOH. FARHAT YASIN", kelas: "XC" },
+            { name: "MOHAMAD KHUSNUL MUBAROK", kelas: "XC" },
+            { name: "NADIYA AINTI DILO", kelas: "XC" },
+            { name: "NAJWA AULIA SYAM", kelas: "XC" },
+            { name: "NUR AFNI PAKALESSY", kelas: "XC" },
+            { name: "NUR AINI PAKALESSY", kelas: "XC" },
+            { name: "NURALIZA IGIRISA", kelas: "XC" },
+            { name: "NURJANAH HUTUJI", kelas: "XC" },
+            { name: "NURJANAH WARTABONE", kelas: "XC" },
+            { name: "NURMALA MUSA", kelas: "XC" },
+            { name: "RAHMIYATI ADAY", kelas: "XC" },
+            { name: "SINAR MALIK", kelas: "XC" },
+            { name: "SYAHRIN MUHAMAD", kelas: "XC" },
+            { name: "TIYA KUSMIYAT", kelas: "XC" },
+            { name: "TRI ALISYA ZOHRA AHMAD", kelas: "XC" },
+            { name: "VIRAWATI M. ALI", kelas: "XC" },
+            // Kelas XD
+            { name: "ABYAN DAFA TIRTA LAHAY", kelas: "XD" },
+            { name: "ADILLA EVELYN ARCELIA", kelas: "XD" },
+            { name: "ADITYA GANI", kelas: "XD" },
+            { name: "AHMAD MUHTARAM SUDIRWAN", kelas: "XD" },
+            { name: "AISYAH ISNAIN UMAR", kelas: "XD" },
+            { name: "ATAYA ALFARIZQI RIVAI", kelas: "XD" },
+            { name: "AHZAM IMAMAL SAWALI", kelas: "XD" },
+            { name: "DHAWY DUDE RAMADHAN", kelas: "XD" },
+            { name: "ENDRAFLISMAIL AK. DALANGGO", kelas: "XD" },
+            { name: "FARIID RAHMATULLAAH LAMATENGGO", kelas: "XD" },
+            { name: "FEISYA APRILIA TUU", kelas: "XD" },
+            { name: "HANIFA SAFITRI MULISA", kelas: "XD" },
+            { name: "KHOIRUL HAFIZH NAFSAN ISMAIL", kelas: "XD" },
+            { name: "MOHAMAD DAIYAN SYIDAD ALI", kelas: "XD" },
+            { name: "MOHAMMAD ZIYAD R. PATAMANI", kelas: "XD" },
+            { name: "MUH. RA'ID ABQARY H.", kelas: "XD" },
+            { name: "MUH. RADITYA ANUGRAH MOKODOMPIS", kelas: "XD" },
+            { name: "MUHAMAD DZAHWAN SUKAMDANI", kelas: "XD" },
+            { name: "MUHAMAD FERDIANSYAH UMAMAH", kelas: "XD" },
+            { name: "MUHAMMAD REZQY ISMAIL", kelas: "XD" },
+            { name: "NABIL PRABU ALFATH DIKO", kelas: "XD" },
+            { name: "NURRIDHO Z.GOBEL", kelas: "XD" },
+            { name: "SYAURAH ANIRIDYA K. BADERAN", kelas: "XD" },
+            { name: "ZHEVANA AZALEA HARUN", kelas: "XD" },
+            // Kelas XE
+            { name: "ADENIN POTABUGA", kelas: "XE" },
+            { name: "ALFARUQ RAHMAT ADAY", kelas: "XE" },
+            { name: "AZQILA L BINOL", kelas: "XE" },
+            { name: "ASMAWATI MOHAMAD", kelas: "XE" },
+            { name: "CAHYA RINANDA ISMAIL", kelas: "XE" },
+            { name: "DIMAS PUTRA ANGIO", kelas: "XE" },
+            { name: "FAHRI ABDULLAH", kelas: "XE" },
+            { name: "FRIDITA ANGRAINI OTAYA", kelas: "XE" },
+            { name: "ISMAIL PUTRA D. SALEH", kelas: "XE" },
+            { name: "JESIKA ABDULLAH", kelas: "XE" },
+            { name: "MEISYAH SALSABILLAH PUTRI P. NASIM", kelas: "XE" },
+            { name: "MELSI A. USMAN", kelas: "XE" },
+            { name: "MOH. TAUFIK TUNA", kelas: "XE" },
+            { name: "MOHAMAD ALFARIZI PAPARO", kelas: "XE" },
+            { name: "MOHAMAD FACHRUROZI TUNAIYA", kelas: "XE" },
+            { name: "MUHAMMAD FAKHRI MERTOSONO", kelas: "XE" },
+            { name: "MUHAMMAD FAREL KALUKU", kelas: "XE" },
+            { name: "MUHAMMAD FARHAN ADAM", kelas: "XE" },
+            { name: "MUHAMMAD HAJRAN JAMIL USMAN", kelas: "XE" },
+            { name: "NURUL MAGFIRAH LABUNA", kelas: "XE" },
+            { name: "TRI FANDI IBRAHIM", kelas: "XE" },
+            { name: "ZIYAD ABDUL RASYAD KHALY", kelas: "XE" },
+            { name: "ZAHRA HUMAIRAH OTOLUWA", kelas: "XE" },
+            // Kelas XF
+            { name: "ABDUL MUFID H. MALOWA", kelas: "XF" },
+            { name: "AHLAN RAMADHAN YASIN", kelas: "XF" },
+            { name: "AHMAD MAULANA RIZAL PASI", kelas: "XF" },
+            { name: "ALVAIS TINUMBIA", kelas: "XF" },
+            { name: "AMINA TUSYA'DIA", kelas: "XF" },
+            { name: "ANNISA RAHMATULLAH HARUN", kelas: "XF" },
+            { name: "ANNISA ZAFIRAH JAILANI", kelas: "XF" },
+            { name: "CHAIRUL AZZAM MALIPI", kelas: "XF" },
+            { name: "DINDA KEYRA PUTRI BILATULA", kelas: "XF" },
+            { name: "FAHRI AFIF ABDUL GANI", kelas: "XF" },
+            { name: "MOH ALFARIZI BOBIHOE", kelas: "XF" },
+            { name: "MOH. NAZRIL PUTRA PONAMON", kelas: "XF" },
+            { name: "MUHAMMAD ZIAD PULUKADANG", kelas: "XF" },
+            { name: "SATRIA HONLISA", kelas: "XF" },
+            { name: "SHABRINA FATHIN TADUGA", kelas: "XF" },
+            { name: "SRI FATMAWATY J. KARIM", kelas: "XF" },
+            { name: "SYAFITRI TIARA SHALSABILA", kelas: "XF" },
+            { name: "SYILFIA SYAIFUL BUHUNGO", kelas: "XF" },
+            { name: "TAHIR LAIYA", kelas: "XF" },
+            // Kelas XG
+            { name: "ALIEF AKBAR ABDULLAH", kelas: "XG" },
+            { name: "ASIFA PUTRI PRATIWI", kelas: "XG" },
+            { name: "LUTHFI Y. LATIF", kelas: "XG" },
+            { name: "MOH ADRIANSYAH GAIB", kelas: "XG" },
+            { name: "MOHAMAD ALIF BABAY", kelas: "XG" },
+            { name: "MOHAMAD RIZQY ALQYFAHRI LAHAY", kelas: "XG" },
+            { name: "MUTMAINNAH PULUBUHU", kelas: "XG" },
+            { name: "NADIRA HAURA PUTRI MAMU", kelas: "XG" },
+            { name: "NAISYILLA RAMADHANI MAYANG", kelas: "XG" },
+            { name: "NAZIFA PUTRI POU", kelas: "XG" },
+            { name: "NUR SAKINAH LAMATENGGO", kelas: "XG" },
+            { name: "NUR SIFA TAYABU", kelas: "XG" },
+            { name: "NURIN NAZWA AKULE", kelas: "XG" },
+            { name: "RAHMAWATI HUWANI", kelas: "XG" },
+            { name: "REYHANA DWI PUTRI HARIYANTO", kelas: "XG" },
+            { name: "REZKYAH SONOSENTIKO", kelas: "XG" },
+            { name: "SUCI NUR KHALIFAH HASAN", kelas: "XG" },
+            { name: "ZAHRA KHUMAIRA DJAFAR", kelas: "XG" }
+        ];
+
+        /**
+         * =========================================================================
+         * BANK SOAL LENGKAP (25 NOMOR - DIEKSTRAK UTUH DARI FILE NASKAH SOAL)
+         * Tipe Soal:
+         * - PG      : Pilihan Ganda (No. 1-9) -> Skor 4
+         * - PGK     : Pilihan Ganda Kompleks (No. 10-13) -> Skor 4 (Rubrik parsial: 0 salah=4, 1 salah=2, 2 salah=1, >2=0)
+         * - BS      : Benar / Salah (No. 14-17) -> Skor 4 (Rubrik parsial: 4 benar=4, 3 benar=2, 2 benar=1, <2=0)
+         * - MATCH   : Menjodohkan (No. 18-21) -> Skor 4 (1 poin per pasangan benar)
+         * - SHORT   : Isian Singkat / Uraian Singkat (No. 22-25) -> Skor maks 4 (Simpan teks lengkap & skor otomatis berbasis kata kunci untuk bantu guru)
+         * =========================================================================
+         */
+        const QUESTIONS_BANK = [
+            // --- A. PILIHAN GANDA (NO. 1 - 9) ---
+            {
+                id: 1,
+                type: "PG",
+                topic: "Pengantar Ilmu Sejarah",
+                stimulus: "Perang Diponegoro (1825–1830) adalah peristiwa nyata yang melibatkan banyak pihak. Dalam masa pengasingan di Manado, Pangeran Diponegoro menuliskan pengalamannya dalam Babad Diponegoro. Kini sejarawan meneliti babad itu bersama arsip kolonial: mereka memeriksa keasliannya, membandingkan isinya, menafsirkan hubungan antarperistiwa, lalu menuliskan hasilnya. Seorang novelis juga mengangkat kisah itu menjadi novel dengan gaya bahasa yang memikat pembaca.",
+                question: "Pernyataan yang menunjukkan makna sejarah sebagai ilmu adalah …",
+                options: [
+                    { key: "A", text: "Perang Diponegoro berlangsung pada 1825–1830" },
+                    { key: "B", text: "Sejarawan memeriksa keaslian babad dan arsip, membandingkan isinya, lalu menulis hasil penelitiannya" },
+                    { key: "C", text: "Diponegoro menuliskan pengalamannya dalam Babad Diponegoro" },
+                    { key: "D", text: "Novelis mengangkat kisah itu dengan bahasa yang memikat" },
+                    { key: "E", text: "Novel itu lebih benar daripada hasil penelitian sejarawan karena gaya bahasanya memikat pembaca" }
+                ],
+                answerKey: "B",
+                maxScore: 4
+            },
+            {
+                id: 2,
+                type: "PG",
+                topic: "Pengantar Ilmu Sejarah",
+                stimulus: "Di banyak desa pesisir, nelayan masih memakai perahu bercadik. Dahulu perahu digerakkan layar dan dayung. Kini sebagian besar menambahkan mesin tempel agar lebih cepat dan dapat menjangkau laut lebih jauh. Namun bentuk lambung ramping dengan cadik di sisinya tetap dipertahankan karena membantu menjaga keseimbangan saat gelombang.",
+                question: "Kesimpulan yang tepat tentang perubahan dan keberlanjutan pada perahu tersebut adalah …",
+                options: [
+                    { key: "A", text: "Bentuk bercadik berubah, sedangkan sumber tenaga bertahan" },
+                    { key: "B", text: "Seluruh unsur perahu berubah total" },
+                    { key: "C", text: "Seluruh unsur perahu bertahan tanpa perubahan" },
+                    { key: "D", text: "Sumber tenaga berubah dari layar dan dayung ke mesin (perubahan), sedangkan bentuk bercadik bertahan (keberlanjutan)" },
+                    { key: "E", text: "Penambahan mesin tempel menandakan tidak ada satu pun unsur perahu yang bertahan" }
+                ],
+                answerKey: "D",
+                maxScore: 4
+            },
+            {
+                id: 3,
+                type: "PG",
+                topic: "Pengantar Ilmu Sejarah",
+                stimulus: "Guru membagi dua tugas tentang Kerajaan Majapahit. Tugas 1: menguraikan perkembangan Majapahit sejak berdiri pada 1293, masa kejayaan, hingga kemundurannya menurut urutan waktu. Tugas 2: menguraikan kehidupan politik, ekonomi, sosial, dan budaya Majapahit pada masa pemerintahan Hayam Wuruk dengan melihat keterkaitan antaraspek pada masa itu.",
+                question: "Tugas 1 dan Tugas 2 berturut-turut memakai pendekatan …",
+                options: [
+                    { key: "A", text: "diakronis dan sinkronis" },
+                    { key: "B", text: "sinkronis dan diakronis" },
+                    { key: "C", text: "diakronis dan diakronis" },
+                    { key: "D", text: "sinkronis dan sinkronis" },
+                    { key: "E", text: "heuristik dan historiografi" }
+                ],
+                answerKey: "A",
+                maxScore: 4
+            },
+            {
+                id: 4,
+                type: "PG",
+                topic: "Penelitian Sejarah",
+                stimulus: "Tim siswa meneliti sejarah berdirinya madrasah mereka. Mereka mewawancarai pendiri dan mengumpulkan foto serta dokumen lama. Ketika pendiri menyebut madrasah dibuka pada tahun tertentu, tim mencocokkannya dengan surat keputusan dan buku induk siswa. Ternyata ada perbedaan tahun, sehingga tim menelusuri sumber lain untuk memastikan keterangan mana yang lebih tepat.",
+                question: "Kegiatan mencocokkan keterangan pendiri dengan surat keputusan dan buku induk termasuk tahap …",
+                options: [
+                    { key: "A", text: "heuristik" },
+                    { key: "B", text: "interpretasi" },
+                    { key: "C", text: "verifikasi (kritik sumber)" },
+                    { key: "D", text: "historiografi" },
+                    { key: "E", text: "periodisasi" }
+                ],
+                answerKey: "C",
+                maxScore: 4
+            },
+            {
+                id: 5,
+                type: "PG",
+                topic: "Penelitian Sejarah",
+                stimulus: "Seorang peneliti ingin menulis suasana pembacaan Proklamasi 17 Agustus 1945. Ia memiliki dua sumber: (A) laporan surat kabar yang terbit beberapa hari setelah peristiwa, ditulis wartawan yang hadir; (B) buku sejarah terbitan 2018 yang ditulis dari berbagai arsip dan wawancara.",
+                question: "Penilaian yang paling tepat tentang kedua sumber tersebut adalah …",
+                options: [
+                    { key: "A", text: "B lebih akurat karena terbit lebih baru sehingga tidak perlu dikritik" },
+                    { key: "B", text: "A termasuk sumber primer karena sezaman dan ditulis saksi, B termasuk sumber sekunder; keduanya tetap perlu diuji dan dibandingkan" },
+                    { key: "C", text: "A tidak dapat dipakai karena ditulis wartawan, bukan sejarawan" },
+                    { key: "D", text: "A dan B sama-sama primer karena membahas peristiwa yang sama" },
+                    { key: "E", text: "A tidak dapat dipakai karena terbit beberapa hari setelah peristiwa, sedangkan B pasti benar karena memakai banyak arsip" }
+                ],
+                answerKey: "B",
+                maxScore: 4
+            },
+            {
+                id: 6,
+                type: "PG",
+                topic: "Penelitian Sejarah",
+                stimulus: "Sebuah surat ditemukan dalam arsip keluarga. Surat itu bertanggal 12 Maret 1925 dan berkop “REPUBLIK INDONESIA” di bagian atas. Kertasnya tampak tua, tulisan tangannya rapi, dan isinya menyebut pembagian tanah desa.",
+                question: "Kesimpulan awal yang paling tepat adalah …",
+                options: [
+                    { key: "A", text: "Surat pasti asli karena kertasnya tampak tua" },
+                    { key: "B", text: "Surat asli karena isinya tentang tanah desa" },
+                    { key: "C", text: "Surat tidak berguna sehingga dibuang" },
+                    { key: "D", text: "Keaslian surat diragukan karena kop “Republik Indonesia” belum ada pada 1925, sehingga perlu kritik ekstern lebih lanjut" },
+                    { key: "E", text: "Surat pasti palsu sehingga tidak perlu diteliti lebih lanjut" }
+                ],
+                answerKey: "D",
+                maxScore: 4
+            },
+            {
+                id: 7,
+                type: "PG",
+                topic: "Zaman Prasejarah dan Zaman Batu",
+                stimulus: "Di Sangiran ditemukan fosil rahang bawah yang besar dan kuat dengan gigi besar, yang dikaitkan dengan Meganthropus palaeojavanicus. Hingga kini sebagian besar bagian tubuh lainnya belum ditemukan, sehingga bentuk tubuhnya sebagian besar masih berupa rekonstruksi dugaan.",
+                question: "Kesimpulan yang paling beralasan berdasarkan teks tersebut adalah …",
+                options: [
+                    { key: "A", text: "Rahang kuat menunjukkan kemungkinan makanan keras, tetapi bentuk seluruh tubuhnya belum dapat dipastikan karena bukti terbatas" },
+                    { key: "B", text: "Tubuhnya pasti berukuran raksasa karena rahangnya besar" },
+                    { key: "C", text: "Ia pasti sudah membuat alat batu halus" },
+                    { key: "D", text: "Ia sudah dipastikan menulis dengan huruf sederhana" },
+                    { key: "E", text: "Ia pasti manusia modern (Homo sapiens) karena memiliki gigi yang besar" }
+                ],
+                answerKey: "A",
+                maxScore: 4
+            },
+            {
+                id: 8,
+                type: "PG",
+                topic: "Zaman Prasejarah dan Zaman Batu",
+                stimulus: "Seorang arkeolog mencatat empat kelompok temuan. Kelompok P: gerabah, kapak persegi, dan sisa kegiatan bercocok tanam di perkampungan. Kelompok Q: alat batu kasar tanpa tangkai di tepi sungai, tanpa gerabah. Kelompok R: tugu dan meja batu besar yang diduga untuk pemujaan arwah leluhur. Kelompok S: tumpukan kulit kerang di pantai dan alat serpih di ceruk karang.",
+                question: "Urutan kelompok temuan dari periode yang paling awal adalah …",
+                options: [
+                    { key: "A", text: "P – Q – R – S" },
+                    { key: "B", text: "Q – P – S – R" },
+                    { key: "C", text: "Q – S – P – R" },
+                    { key: "D", text: "S – Q – P – R" },
+                    { key: "E", text: "S – P – Q – R" }
+                ],
+                answerKey: "C",
+                maxScore: 4
+            },
+            {
+                id: 9,
+                type: "PG",
+                topic: "Zaman Prasejarah dan Zaman Batu",
+                stimulus: "Di sebuah ceruk karang pantai ditemukan alat serpih dari batu dan tulang, tumpukan kulit kerang, tulang hewan buruan, serta lukisan cap tangan pada dinding. Tidak ditemukan gerabah halus maupun sisa tanaman budi daya.",
+                question: "Tafsiran yang paling tepat tentang penghuni ceruk tersebut adalah …",
+                options: [
+                    { key: "A", text: "Mereka petani menetap pada masa Neolitikum" },
+                    { key: "B", text: "Mereka hidup semi-menetap dengan berburu dan memanfaatkan sumber daya laut pada masa Mesolitikum" },
+                    { key: "C", text: "Mereka pembuat nekara perunggu pada Zaman Logam" },
+                    { key: "D", text: "Mereka manusia yang sudah menulis prasasti" },
+                    { key: "E", text: "Mereka pemburu-pengumpul nomaden pada masa Paleolitikum yang belum memanfaatkan sumber daya laut" }
+                ],
+                answerKey: "B",
+                maxScore: 4
+            },
+
+            // --- B. PILIHAN GANDA KOMPLEKS (NO. 10 - 13) ---
+            {
+                id: 10,
+                type: "PGK",
+                topic: "Pengantar Ilmu Sejarah",
+                stimulus: "Setelah mempelajari kisah perjuangan tokoh daerah melalui film dokumenter dan komik sejarah, empat siswa memberi tanggapan. Siswa pertama mengatakan ia belajar mengambil pelajaran dari keputusan masa lalu. Siswa kedua terdorong meneladani keteguhan sang tokoh. Siswa ketiga merasa sejarah hanya berisi tanggal yang harus dihafal. Siswa keempat merasa terhibur karena komiknya menarik sambil menambah pengetahuan.",
+                question: "Pilihlah semua pernyataan yang sesuai dengan fungsi sejarah (jawaban lebih dari satu).",
+                options: [
+                    { key: "A", text: "Belajar sejarah membantu mengambil pelajaran dari keputusan masa lalu (edukatif)" },
+                    { key: "B", text: "Kisah keteguhan tokoh dapat memotivasi dan menginspirasi" },
+                    { key: "C", text: "Sejarah hanya berguna untuk menghafal tanggal" },
+                    { key: "D", text: "Film dan komik sejarah dapat menghibur sekaligus memberi pengetahuan (rekreatif)" },
+                    { key: "E", text: "Sejarah tidak memiliki hubungan dengan kehidupan masa kini" }
+                ],
+                answerKey: ["A", "B", "D"],
+                maxScore: 4
+            },
+            {
+                id: 11,
+                type: "PGK",
+                topic: "Penelitian Sejarah",
+                stimulus: "Sebuah tim sejarah lokal mengumpulkan bahan untuk meneliti peristiwa Proklamasi 17 Agustus 1945. Mereka memperoleh naskah proklamasi tulisan tangan, foto dokumentasi pembacaan proklamasi pada 1945, buku pelajaran sejarah terbitan 2022, rekaman wawancara dengan saksi mata yang hadir langsung, dan film dokudrama produksi 2010.",
+                question: "Pilihlah semua bahan yang termasuk sumber primer (jawaban lebih dari satu).",
+                options: [
+                    { key: "A", text: "Naskah proklamasi tulisan tangan" },
+                    { key: "B", text: "Foto dokumentasi pembacaan proklamasi pada 1945" },
+                    { key: "C", text: "Buku pelajaran sejarah terbitan 2022" },
+                    { key: "D", text: "Wawancara dengan saksi mata yang hadir langsung" },
+                    { key: "E", text: "Film dokudrama produksi 2010" }
+                ],
+                answerKey: ["A", "B", "D"],
+                maxScore: 4
+            },
+            {
+                id: 12,
+                type: "PGK",
+                topic: "Penelitian Sejarah",
+                stimulus: "Dua laporan tentang sebuah pertempuran bertentangan. Laporan 1 ditulis seorang pejabat yang tidak berada di lokasi dan berkepentingan menutupi kekalahan. Laporan 2 ditulis seorang saksi mata yang tidak berkepentingan dan isinya sejalan dengan catatan pihak lain. Tim peneliti ingin menilai laporan mana yang lebih kredibel.",
+                question: "Pilihlah semua hal yang perlu dipertimbangkan dalam kritik intern (jawaban lebih dari satu).",
+                options: [
+                    { key: "A", text: "Apakah penulis hadir langsung sebagai saksi" },
+                    { key: "B", text: "Apakah penulis memiliki kepentingan atau motif tertentu" },
+                    { key: "C", text: "Apakah isi laporan sejalan dengan sumber lain" },
+                    { key: "D", text: "Jenis tinta dan kertas yang dipakai" },
+                    { key: "E", text: "Warna sampul arsip" }
+                ],
+                answerKey: ["A", "B", "C"],
+                maxScore: 4
+            },
+            {
+                id: 13,
+                type: "PGK",
+                topic: "Zaman Prasejarah dan Zaman Batu",
+                stimulus: "Dalam ekskavasi di sebuah dataran dekat sungai, arkeolog menemukan kapak persegi yang telah diasah, pecahan gerabah, sisa lubang tiang rumah, dan bekas ladang. Di lapisan yang lebih tua di lokasi lain ditemukan kapak perimbas dan tumpukan kulit kerang.",
+                question: "Pilihlah semua temuan yang menunjukkan kebudayaan Neolitikum (jawaban lebih dari satu).",
+                options: [
+                    { key: "A", text: "Kapak persegi yang telah diasah" },
+                    { key: "B", text: "Pecahan gerabah" },
+                    { key: "C", text: "Sisa lubang tiang rumah dan bekas ladang yang menunjukkan hidup menetap dan bercocok tanam" },
+                    { key: "D", text: "Kapak perimbas" },
+                    { key: "E", text: "Tumpukan kulit kerang (kjokkenmoddinger)" }
+                ],
+                answerKey: ["A", "B", "C"],
+                maxScore: 4
+            },
+
+            // --- C. BENAR / SALAH (NO. 14 - 17) ---
+            {
+                id: 14,
+                type: "BS",
+                topic: "Pengantar Ilmu Sejarah",
+                stimulus: "Dalam diskusi kelas, empat siswa mengajukan pendapat tentang konsep dasar sejarah. Guru meminta teman-teman menilai kebenaran tiap pendapat berdasarkan konsep manusia, ruang, waktu, serta perubahan dan keberlanjutan.",
+                question: "Tentukan Benar (B) atau Salah (S) setiap pendapat berikut.",
+                statements: [
+                    { idx: 0, text: "1. Peristiwa sejarah dapat dipahami tanpa memperhatikan ruang dan waktunya." },
+                    { idx: 1, text: "2. Peristiwa sejarah selalu berkaitan dengan kegiatan manusia." },
+                    { idx: 2, text: "3. Perubahan dan keberlanjutan dapat terjadi bersamaan dalam satu masyarakat." },
+                    { idx: 3, text: "4. Sejarah ditulis berdasarkan pendapat pribadi penulis tanpa memerlukan bukti." }
+                ],
+                answerKey: ["S", "B", "B", "S"],
+                maxScore: 4
+            },
+            {
+                id: 15,
+                type: "BS",
+                topic: "Penelitian Sejarah",
+                stimulus: "Sebuah kelompok siswa menulis laporan penelitian sejarah sekolah. Pada bagian metode mereka menjelaskan empat tahap penelitian. Guru meminta kelompok lain memeriksa ketepatan penjelasan tiap tahap.",
+                question: "Tentukan Benar (B) atau Salah (S) setiap penjelasan berikut.",
+                statements: [
+                    { idx: 0, text: "1. Heuristik adalah tahap mengumpulkan sumber sejarah." },
+                    { idx: 1, text: "2. Kritik ekstern adalah menilai kredibilitas isi sumber." },
+                    { idx: 2, text: "3. Interpretasi mencakup menguraikan fakta (analisis) dan menyatukannya (sintesis)." },
+                    { idx: 3, text: "4. Historiografi adalah tahap menuliskan hasil penelitian secara sistematis dan kronologis." }
+                ],
+                answerKey: ["B", "S", "B", "B"],
+                maxScore: 4
+            },
+            {
+                id: 16,
+                type: "BS",
+                topic: "Zaman Prasejarah dan Zaman Batu",
+                stimulus: "Di sebuah situs ditemukan tugu batu yang berdiri tegak, meja batu besar, dan bangunan berundak yang menghadap ke gunung. Arkeolog menduga situs tersebut berkaitan dengan kepercayaan pendukungnya terhadap arwah leluhur dan kekuatan alam.",
+                question: "Tentukan Benar (B) atau Salah (S) setiap pernyataan berikut tentang Megalitikum.",
+                statements: [
+                    { idx: 0, text: "1. Menhir adalah batu tegak yang didirikan untuk pemujaan arwah leluhur." },
+                    { idx: 1, text: "2. Sarkofagus berfungsi sebagai alat pertanian." },
+                    { idx: 2, text: "3. Punden berundak adalah bangunan berundak tempat pemujaan." },
+                    { idx: 3, text: "4. Pendukung megalitik belum mengenal kepercayaan apa pun." }
+                ],
+                answerKey: ["B", "S", "B", "S"],
+                maxScore: 4
+            },
+            {
+                id: 17,
+                type: "BS",
+                topic: "Zaman Prasejarah dan Zaman Batu",
+                stimulus: "Dalam presentasi, seorang siswa menyampaikan empat pernyataan tentang prasejarah. Teman-temannya diminta menguji pernyataan tersebut berdasarkan batas prasejarah, sumber prasejarah, dan periodisasi kebudayaan.",
+                question: "Tentukan Benar (B) atau Salah (S) setiap pernyataan berikut.",
+                statements: [
+                    { idx: 0, text: "1. Prasejarah dimulai ketika manusia mulai mengenal tulisan." },
+                    { idx: 1, text: "2. Fosil adalah sisa makhluk hidup masa lampau yang telah membatu." },
+                    { idx: 2, text: "3. Kapak persegi merupakan ciri utama masa Paleolitikum." },
+                    { idx: 3, text: "4. Zaman logam di Indonesia ditandai pemakaian perunggu dan besi." }
+                ],
+                answerKey: ["S", "B", "S", "B"],
+                maxScore: 4
+            },
+
+            // --- D. MENJODOHKAN (NO. 18 - 21) ---
+            {
+                id: 18,
+                type: "MATCH",
+                topic: "Pengantar Ilmu Sejarah",
+                stimulus: "Dalam proyek sejarah lokal, siswa mencatat banyak gejala di lingkungan mereka. Alat tukar di pasar berubah dari barter menjadi uang digital. Tradisi gotong royong membersihkan lingkungan tetap dilakukan sejak masa lalu. Persaingan memperebutkan sumber daya muncul kembali pada masa berbeda dengan pola serupa. Untuk menjelaskan semuanya, siswa juga menyusun uraian menurut urutan waktu dari awal hingga akhir.",
+                question: "Jodohkan konsep (1–4) dengan contoh yang sesuai (a–e). Satu pilihan tidak dipakai.",
+                leftItems: [
+                    { id: "1", text: "1. Perubahan" },
+                    { id: "2", text: "2. Keberlanjutan" },
+                    { id: "3", text: "3. Keberulangan" },
+                    { id: "4", text: "4. Diakronis" }
+                ],
+                rightOptions: [
+                    { key: "a", text: "a. Tradisi gotong royong yang tetap dilakukan sejak masa lalu" },
+                    { key: "b", text: "b. Alat tukar berubah dari barter menjadi uang digital" },
+                    { key: "c", text: "c. Persaingan memperebutkan sumber daya yang muncul kembali dengan pola serupa" },
+                    { key: "d", text: "d. Uraian peristiwa menurut urutan waktu dari awal hingga akhir" },
+                    { key: "e", text: "e. Gambaran satu masyarakat pada satu waktu tertentu dari berbagai aspek" }
+                ],
+                answerKey: { "1": "b", "2": "a", "3": "c", "4": "d" },
+                maxScore: 4
+            },
+            {
+                id: 19,
+                type: "MATCH",
+                topic: "Penelitian Sejarah",
+                stimulus: "Tim siswa meneliti sejarah masuknya listrik di desa mereka. Mereka mencari arsip, foto lama, dan tokoh yang mengetahui peristiwa itu. Mereka kemudian memeriksa keaslian foto dan menilai kejujuran narasumber, menghubungkan fakta menjadi penjelasan sebab-akibat, dan terakhir menyusun laporan dengan kutipan dan daftar pustaka.",
+                question: "Jodohkan tahap penelitian (1–4) dengan kegiatan yang sesuai (a–e). Satu pilihan tidak dipakai.",
+                leftItems: [
+                    { id: "1", text: "1. Heuristik" },
+                    { id: "2", text: "2. Verifikasi" },
+                    { id: "3", text: "3. Interpretasi" },
+                    { id: "4", text: "4. Historiografi" }
+                ],
+                rightOptions: [
+                    { key: "a", text: "a. Menyusun laporan dengan kutipan dan daftar pustaka" },
+                    { key: "b", text: "b. Menghubungkan fakta menjadi penjelasan sebab-akibat" },
+                    { key: "c", text: "c. Mencari arsip, foto lama, dan narasumber" },
+                    { key: "d", text: "d. Memeriksa keaslian dan kredibilitas sumber" },
+                    { key: "e", text: "e. Menentukan tema penelitian sebelum mencari sumber" }
+                ],
+                answerKey: { "1": "c", "2": "d", "3": "b", "4": "a" },
+                maxScore: 4
+            },
+            {
+                id: 20,
+                type: "MATCH",
+                topic: "Penelitian Sejarah",
+                stimulus: "Sebuah museum daerah menyimpan berbagai bahan untuk penelitian sejarah Sriwijaya dan masa perjuangan. Di antaranya prasasti berhuruf Pallawa dari abad ke-7, rekaman wawancara dengan veteran pejuang, alat batu hasil ekskavasi, dan buku sejarah karya sejarawan terbitan 2020. Pengelola museum ingin mengelompokkan bahan itu menurut jenisnya.",
+                question: "Jodohkan bahan (1–4) dengan jenis sumbernya (a–e). Satu pilihan tidak dipakai.",
+                leftItems: [
+                    { id: "1", text: "1. Prasasti berhuruf Pallawa abad ke-7" },
+                    { id: "2", text: "2. Rekaman wawancara dengan veteran pejuang" },
+                    { id: "3", text: "3. Alat batu hasil ekskavasi" },
+                    { id: "4", text: "4. Buku sejarah karya sejarawan terbitan 2020" }
+                ],
+                rightOptions: [
+                    { key: "a", text: "a. Sumber tertulis" },
+                    { key: "b", text: "b. Sumber lisan" },
+                    { key: "c", text: "c. Sumber benda" },
+                    { key: "d", text: "d. Sumber sekunder" },
+                    { key: "e", text: "e. Sumber visual (foto)" }
+                ],
+                answerKey: { "1": "a", "2": "b", "3": "c", "4": "d" },
+                maxScore: 4
+            },
+            {
+                id: 21,
+                type: "MATCH",
+                topic: "Zaman Prasejarah dan Zaman Batu",
+                stimulus: "Sebuah pameran arkeologi menampilkan empat benda temuan dari berbagai situs: kapak perimbas dari Pacitan, tumpukan kulit kerang dari pantai timur Sumatra, kapak persegi dan gerabah dari sebuah perkampungan, serta waruga (kubur batu) dari Minahasa. Pemandu meminta pengunjung menghubungkan tiap temuan dengan periodenya.",
+                question: "Jodohkan temuan (1–4) dengan periodenya (a–e). Satu pilihan tidak dipakai.",
+                leftItems: [
+                    { id: "1", text: "1. Kapak perimbas dari Pacitan" },
+                    { id: "2", text: "2. Tumpukan kulit kerang dari pantai timur Sumatra" },
+                    { id: "3", text: "3. Kapak persegi dan gerabah" },
+                    { id: "4", text: "4. Waruga dari Minahasa" }
+                ],
+                rightOptions: [
+                    { key: "a", text: "a. Paleolitikum" },
+                    { key: "b", text: "b. Mesolitikum" },
+                    { key: "c", text: "c. Neolitikum" },
+                    { key: "d", text: "d. Megalitikum" },
+                    { key: "e", text: "e. Zaman Logam" }
+                ],
+                answerKey: { "1": "a", "2": "b", "3": "c", "4": "d" },
+                maxScore: 4
+            },
+
+            // --- E. ISIAN SINGKAT / URAIAN SINGKAT (NO. 22 - 25) ---
+            {
+                id: 22,
+                type: "SHORT",
+                topic: "Pengantar Ilmu Sejarah",
+                stimulus: "Dua tim menulis tentang jalur rempah. Tim A menulis perkembangan perdagangan rempah di Nusantara dari abad ke-7 hingga abad ke-17 menurut urutan waktu. Tim B menulis kondisi sosial, ekonomi, dan budaya masyarakat Maluku pada abad ke-16 dengan melihat hubungan antaraspek.",
+                question: "Tulislah pendekatan yang dipakai Tim A dan Tim B.",
+                placeholder: "Contoh: Tim A: ..., Tim B: ...",
+                rubricKeywords: ["diakronis", "sinkronis"],
+                maxScore: 4
+            },
+            {
+                id: 23,
+                type: "SHORT",
+                topic: "Pengantar Ilmu Sejarah",
+                stimulus: "Setelah kunjungan ke museum, dua siswa memberi kesan. Siswa A berkata, “Aku terdorong meneladani keteguhan tokoh itu dan ingin berprestasi untuk daerahku.” Siswa B berkata, “Aku senang membaca komik sejarahnya karena ceritanya menarik dan membuatku betah belajar.”",
+                question: "Tulislah fungsi sejarah yang tampak pada pernyataan Siswa A dan Siswa B.",
+                placeholder: "Contoh: Siswa A: ..., Siswa B: ...",
+                rubricKeywords: ["inspiratif", "rekreatif"],
+                maxScore: 4
+            },
+            {
+                id: 24,
+                type: "SHORT",
+                topic: "Penelitian Sejarah",
+                stimulus: "Seorang peneliti menemukan dua catatan tentang peristiwa pelabuhan yang sama. Catatan A ditulis oleh pejabat yang tidak hadir di lokasi dan berkepentingan menutupi kerugian. Catatan B ditulis oleh pelaut yang hadir langsung, tidak berkepentingan, dan isinya sejalan dengan arsip dagang dari pihak lain.",
+                question: "Tulislah catatan yang lebih kredibel (A atau B) beserta satu alasan dalam satu kalimat.",
+                placeholder: "Tuliskan pilihan catatan (A atau B) dan alasannya dalam satu kalimat...",
+                rubricKeywords: ["b", "saksi"],
+                maxScore: 4
+            },
+            {
+                id: 25,
+                type: "SHORT",
+                topic: "Zaman Prasejarah dan Zaman Batu",
+                stimulus: "Sampel arang dari lapisan sebuah ceruk karang masih mengandung 25% C-14 dari kadar semula. Waktu paruh C-14 sekitar 5.730 tahun. Perhitungan disederhanakan tanpa kalibrasi.",
+                question: "(a) Hitunglah perkiraan umur sampel. (b) Tulislah masa peralihan kebudayaan yang paling sesuai dengan umur tersebut.",
+                placeholder: "Contoh: (a) ... tahun. (b) Masa peralihan ...",
+                rubricKeywords: ["11.460", "mesolitikum"],
+                maxScore: 4
+            }
+        ];
+
+        /**
+         * =========================================================================
+         * STATE APLIKASI GLOBAL
+         * =========================================================================
+         */
+        let state = {
+            students: [...FALLBACK_STUDENTS],
+            subjects: ["IPS Sejarah"],
+            submittedRecords: [], // Menyimpan daftar { nama, mapel } dari server GAS
+            selectedStudent: null,
+            selectedSubject: "IPS Sejarah",
+            examOrder: [],        // Array ID soal yang telah diacak untuk siswa
+            currentIndex: 0,      // Indeks soal aktif (0..24)
+            answers: {},          // { [questionId]: jawaban }
+            doubts: {},           // { [questionId]: boolean }
+            remainingSeconds: EXAM_CONFIG.durationMinutes * 60,
+            startTimeISO: null,
+            tabViolations: 0,
+            isExamActive: false,
+            isSubmitting: false
+        };
+
+        let timerInterval = null;
+// ... existing code ... -->
+        async function fetchInitialData() {
+            const statusText = document.getElementById("connectionStatusText");
+            const statusBox = document.getElementById("connectionStatus");
+
+            // Jika GAS_URL masih placeholder, langsung pakai data cadangan yang sudah lengkap
+            if (!GAS_URL || GAS_URL.includes("MASUKKAN_URL")) {
+                renderStudentDropdown(state.students);
+                renderSubjectDropdown(state.subjects);
+                statusText.textContent = "Mode Offline/Lokal Aktif (" + state.students.length + " peserta siap)";
+                return;
+            }
+
+            setLoading(true, "Sinkronisasi Data...", "Mengambil daftar peserta & mata pelajaran dari Spreadsheet...");
+            try {
+                const response = await fetch(GAS_URL, { method: "GET" });
+                if (!response.ok) throw new Error("Gagal merespons server GAS");
+                const data = await response.json();
+
+                if (data.status === "error") {
+                    throw new Error(data.message || "Terjadi kesalahan di server GAS");
+                }
+
+                // Mendukung struktur daftarSiswa dari Code.gs maupun fallback format lama
+                const rawSiswa = data.daftarSiswa || data.siswa;
+                if (Array.isArray(rawSiswa) && rawSiswa.length > 0) {
+                    state.students = rawSiswa.map(item => {
+                        if (typeof item === "string") return { name: item, kelas: "Kelas X / Fase E" };
+                        return {
+                            name: item.nama || item.name || item.Nama || "",
+                            kelas: item.kelas || item.class || item.Kelas || "Kelas X / Fase E"
+                        };
+                    }).filter(s => s.name);
+                }
+
+                const rawMapel = data.daftarMapel || data.mapel;
+                if (Array.isArray(rawMapel) && rawMapel.length > 0) {
+                    state.subjects = rawMapel.map(m => typeof m === "string" ? m : (m.nama || m.mapel || "IPS Sejarah"));
+                }
+
+                if (Array.isArray(data.sudahUjian)) {
+                    state.submittedRecords = data.sudahUjian;
+                }
+
+                statusBox.className = "flex items-center justify-between text-xs px-3.5 py-2.5 rounded-xl bg-emerald-50 text-emerald-800 border border-emerald-200";
+                statusText.textContent = "Terhubung ke Server (" + state.students.length + " peserta terdaftar)";
+            } catch (err) {
+                console.warn("Menggunakan daftar peserta cadangan karena:", err);
+                statusBox.className = "flex items-center justify-between text-xs px-3.5 py-2.5 rounded-xl bg-amber-50 text-amber-800 border border-amber-200";
+                statusText.textContent = "Server sibuk, memuat daftar peserta lokal (" + state.students.length + " siswa)";
+            } finally {
+                renderStudentDropdown(state.students);
+                renderSubjectDropdown(state.subjects);
+                setLoading(false);
+            }
+        }
+// ... existing code ... -->
+            const student = studentSelect.value ? JSON.parse(studentSelect.value) : state.selectedStudent;
+            const subject = subjectSelect.value || EXAM_CONFIG.defaultSubject;
+
+            // Validasi apakah sudah pernah mengumpulkan ujian pada mapel yang sama (Lokal + Server GAS)
+            const alreadySubmittedLocal = localStorage.getItem(getSubmittedKey(student.name, subject));
+            const alreadySubmittedServer = state.submittedRecords.some(rec =>
+                String(rec.nama || "").trim().toLowerCase() === student.name.trim().toLowerCase() &&
+                String(rec.mapel || "").trim().toLowerCase() === subject.trim().toLowerCase()
+            );
+
+            if (alreadySubmittedLocal || alreadySubmittedServer) {
+                showModal({
+                    title: "Akses Ujian Ditolak",
+                    message: `Peserta atas nama ${student.name} (${student.kelas}) tercatat SUDAH MENGUMPULKAN ujian untuk mata pelajaran ${subject}. Ujian tidak dapat dikerjakan ulang.`,
+                    type: "danger",
+                    confirmText: "Tutup",
+                    showCancel: false
+                });
+                return;
+            }
+// ... existing code ... -->
+        function calculateExamResult() {
+            let objectiveScore = 0; // Skor objektif (No. 1 - 21, maksimal 84)
+            let shortAutoEstimate = 0; // Estimasi skor kata kunci isian singkat (No. 22 - 25, maksimal 16)
+            let correctObjectiveCount = 0; // Jumlah butir soal objektif yang mendapat poin penuh (4 poin)
+            const totalObjectiveQuestions = 21; // Soal No. 1 s.d. 21
+            const detailList = [];
+
+            QUESTIONS_BANK.forEach(q => {
+                const userAns = state.answers[q.id];
+                let earned = 0;
+                let formattedAnswer = "-";
+
+                if (q.type === "PG") {
+                    formattedAnswer = userAns || "-";
+                    if (userAns === q.answerKey) earned = 4;
+                    if (earned === 4) correctObjectiveCount++;
+                    objectiveScore += earned;
+
+                } else if (q.type === "PGK") {
+                    const arr = Array.isArray(userAns) ? userAns : [];
+                    formattedAnswer = arr.length ? arr.join(",") : "-";
+                    // Rubrik file: semua benar tanpa salah pilih = 4; satu kesalahan = 2; dua kesalahan = 1; lainnya = 0
+                    const correctSet = new Set(q.answerKey);
+                    const userSet = new Set(arr);
+                    let errors = 0;
+                    correctSet.forEach(k => { if (!userSet.has(k)) errors++; });
+                    userSet.forEach(k => { if (!correctSet.has(k)) errors++; });
+
+                    if (arr.length > 0) {
+                        if (errors === 0) earned = 4;
+                        else if (errors === 1) earned = 2;
+                        else if (errors === 2) earned = 1;
+                    }
+                    if (earned === 4) correctObjectiveCount++;
+                    objectiveScore += earned;
+
+                } else if (q.type === "BS") {
+                    const arr = Array.isArray(userAns) ? userAns : [];
+                    formattedAnswer = arr.length ? arr.map(v => v || "-").join("-") : "-";
+                    // Rubrik file: 4 benar = 4; 3 benar = 2; 2 benar = 1; <2 = 0
+                    let correctCount = 0;
+                    q.answerKey.forEach((k, idx) => {
+                        if (arr[idx] === k) correctCount++;
+                    });
+                    if (correctCount === 4) earned = 4;
+                    else if (correctCount === 3) earned = 2;
+                    else if (correctCount === 2) earned = 1;
+                    if (earned === 4) correctObjectiveCount++;
+                    objectiveScore += earned;
+
+                } else if (q.type === "MATCH") {
+                    const obj = (typeof userAns === "object" && userAns !== null) ? userAns : {};
+                    formattedAnswer = ["1", "2", "3", "4"].map(k => `${k}-${obj[k] || "?"}`).join(";");
+                    // Rubrik file: 1 poin per pasangan benar (maks 4)
+                    ["1", "2", "3", "4"].forEach(k => {
+                        if (obj[k] === q.answerKey[k]) earned += 1;
+                    });
+                    if (earned === 4) correctObjectiveCount++;
+                    objectiveScore += earned;
+
+                } else if (q.type === "SHORT") {
+                    const text = typeof userAns === "string" ? userAns.trim() : "";
+                    formattedAnswer = text || "-";
+                    // Simpan teks lengkap untuk koreksi guru + hitung estimasi kata kunci (2 poin per kata kunci)
+                    if (text && Array.isArray(q.rubricKeywords)) {
+                        const lower = text.toLowerCase();
+                        q.rubricKeywords.forEach(kw => {
+                            if (lower.includes(kw.toLowerCase())) earned += 2;
+                        });
+                    }
+                    shortAutoEstimate += earned;
+                }
+
+                detailList.push({
+                    no: q.id,
+                    tipe: q.type,
+                    jawaban: formattedAnswer,
+                    skorAuto: earned
+                });
+            });
+
+            return {
+                objectiveScore,
+                correctObjectiveCount,
+                totalObjectiveQuestions,
+                shortAutoEstimate,
+                totalEstimatedScore: objectiveScore + shortAutoEstimate,
+                detailList
+            };
+        }
+// ... existing code ... -->
+            const result = calculateExamResult();
+
+            // Payload sesuai urutan kolom header Hasil_Ujian di Code.gs
+            const payload = {
+                timestamp: timestampStr,
+                namaSiswa: state.selectedStudent.name,
+                kelas: state.selectedStudent.kelas,
+                mataPelajaran: state.selectedSubject,
+                skorObjektif: result.objectiveScore,
+                jumlahBenar: result.correctObjectiveCount,
+                totalSoalObjektif: result.totalObjectiveQuestions,
+                estimasiSkorTotal: result.totalEstimatedScore,
+                detailJawaban: JSON.stringify(result.detailList),
+                jumlahPindahTab: state.tabViolations,
+                durasiPengerjaan: durationFormatted
+            };
+
+            try {
+                if (GAS_URL && !GAS_URL.includes("MASUKKAN_URL")) {
+                    const res = await fetch(GAS_URL, {
+                        method: "POST",
+                        headers: {
+                            "Content-Type": "text/plain;charset=utf-8"
+                        },
+                        body: JSON.stringify(payload)
+                    });
+                    const resJson = await res.json();
+                    if (resJson && resJson.status === "error") {
+                        setLoading(false);
+                        state.isSubmitting = false;
+                        showModal({
+                            title: "Pengumpulan Ditolak Server",
+                            message: resJson.message || "Gagal menyimpan jawaban ke server.",
+                            type: "danger",
+                            confirmText: "Tutup",
+                            showCancel: false
+                        });
+                        return;
+                    }
+                } else {
+                    // Simulasi jeda jaringan singkat jika GAS_URL belum diisi
+                    await new Promise(resolve => setTimeout(resolve, 900));
+                }
+
+                // Tandai sudah selesai agar tidak bisa mengerjakan ulang
+                localStorage.setItem(getSubmittedKey(state.selectedStudent.name, state.selectedSubject), timestampStr);
+                localStorage.removeItem(getSessionKey());
+
+                showFinishReceipt(payload);
+            } catch (err) {
+// ... existing code ... -->
